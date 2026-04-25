@@ -1,70 +1,54 @@
-Aqui está o seu **README.md** atualizado com base nas novas funcionalidades do código (como o sistema de histórico em arquivo de texto e a integração com o Google Scholar).
 
----
+# Research Alert Bot 🤖📚
 
-# 🎓 Research Alert Bot (Python)
+![Python](https://img.shields.io/badge/Python-3.8+-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
-[![Python](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+## 📖 Descrição
+O **Research Alert Bot** é uma ferramenta desenvolvida em Python para automatizar o monitoramento de novos artigos e publicações no **Google Scholar**. O projeto foi concebido para auxiliar pesquisadores no acompanhamento de termos específicos (como *"histórias em quadrinhos afro-brasileira"*), garantindo que nenhuma publicação relevante seja perdida.
 
-Este é um projeto de automação desenvolvido em Python para auxiliar pesquisadores e estudantes acadêmicos. O bot realiza buscas automatizadas no **Google Scholar** e envia os resultados mais recentes e inéditos diretamente para o e-mail do usuário.
+O script realiza o web scraping dos resultados, filtra apenas as novidades que ainda não foram enviadas (utilizando um sistema de logs local) e envia um alerta formatado via e-mail.
+
+## 🎯 Tópicos
+`python`, `automation`, `academic-research`, `history`, `web-scraping`, `social-sciences`
 
 ## 🚀 Funcionalidades
-
-- **Web Scraping:** Extração de títulos e links de artigos acadêmicos diretamente do Google Scholar.
-- **Sistema de Histórico:** Utiliza um arquivo local (`enviados.txt`) como banco de dados para garantir que você nunca receba o mesmo artigo duas vezes.
-- **Notificação Automática:** Envio de alertas formatados via SMTP (Gmail) com os 5 resultados mais recentes.
-- **Filtro de Relevância:** Busca baseada em palavras-chave configuráveis (ex: histórias em quadrinhos afro-brasileiras).
+* **Raspagem Automática:** Coleta dados em tempo real do Google Scholar.
+* **Sistema de Persistência:** Utiliza um arquivo de histórico para evitar o envio de links duplicados.
+* **Notificação via SMTP:** Envia e-mails formatados com título e link direto para a publicação.
+* **Filtro de Relevância:** Configurado para retornar os resultados mais recentes e significativos.
 
 ## 🛠️ Tecnologias Utilizadas
+* [Python 3.x](https://www.python.org/)
+* [BeautifulSoup4](https://www.crummy.com/software/BeautifulSoup/bs4/doc/) (Parsing HTML)
+* [Requests](https://requests.readthedocs.io/) (Requisições HTTP)
+* [SMTPLib](https://docs.python.org/3/library/smtplib.html) (Protocolo de e-mail)
 
-- **Linguagem:** Python
-- **Bibliotecas:**
-  - `BeautifulSoup4`: Para parsing de HTML e extração de dados do Google Scholar.
-  - `Requests`: Para requisições HTTP e simulação de User-Agent.
-  - `Smtplib`: Para conexão segura com servidores de e-mail.
-  - `Os`: Para gerenciamento de arquivos e persistência de dados.
+## 💻 Instalação e Uso
 
-## 📋 Pré-requisitos
+1. **Clone o repositório:**
+   ```bash
+   git clone [https://github.com/seu-usuario/research-alert-bot.git](https://github.com/seu-usuario/research-alert-bot.git)
+   ```
 
-Antes de começar, você vai precisar:
-1. Ter o Python instalado.
-2. Uma conta de e-mail (Gmail recomendado) com **Senha de App** configurada (necessária para contornar a autenticação de dois fatores).
-3. Instalar as dependências do projeto:
+2. **Instale as dependências:**
+   ```bash
+   pip install requests beautifulsoup4
+   ```
 
-```bash
-pip install beautifulsoup4 requests
-```
+3. **Configuração:**
+   No arquivo `main.py`, insira suas credenciais e o termo de busca:
+   ```python
+   TERMO_PESQUISA = "seu termo de pesquisa"
+   EMAIL_REMETENTE = "seu-email@gmail.com"
+   SENHA_APP = "sua-senha-de-app"
+   ```
 
-## 🔧 Configuração e Uso
-
-1. **Clone este repositório:**
-```bash
-git clone https://github.com/seu-usuario/research-alert-bot.git
-```
-
-2. **Configure suas variáveis no código:**
-   - `TERMO_PESQUISA`: O tema que você deseja monitorar (ex: "pesquisa acadêmica").
-   - `EMAIL_REMETENTE`: Seu e-mail que enviará as notificações.
-   - `EMAIL_DESTINARIO`: O e-mail que receberá os alertas.
-   - `SENHA_APP`: Sua chave de 16 dígitos gerada nas configurações de segurança do Google.
-
-3. **Execute o bot:**
-```bash
-python main.py
-```
-
-*O arquivo `enviados.txt` será criado automaticamente na primeira execução para gerenciar o histórico de links.*
-
-## 🏗️ Melhorias Futuras (Roadmap)
-- [x] ~~Implementar um sistema para evitar o envio de artigos duplicados.~~ (Implementado via `.txt`)
-- [ ] Migrar o histórico de `.txt` para um banco de dados (SQLite) para maior escalabilidade.
-- [ ] Adicionar suporte para múltiplos repositórios (SciELO, arXiv).
-- [ ] Criar uma Dockerfile para facilitar o deploy em servidores ou infraestrutura de NAS.
-- [ ] Implementar notificações via Telegram API.
+4. **Execução:**
+   ```bash
+   python main.py
+   ```
 
 ## 📄 Licença
-Este projeto está sob a licença MIT - veja o arquivo LICENSE para detalhes.
-
----
-**Desenvolvido por Paulo Silvestre** - Conecte-se comigo no [LinkedIn](https://www.linkedin.com/in/paulosilvestree)!
+Este projeto está sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE) para mais detalhes.
